@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>邓小平故里</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        .recommend {
+            color: #e40a0a;
+            padding: 8px 20px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 40px;
+        }
+
+        .anime-series2 {
+            color: #000000;
+            padding: 8px 20px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 30px;
+            scroll-margin-top: 80px;
+            text-align: center;
+        }
+
+        .city-section {
+            margin-top: 20px;
+            width: 100%;
+            text-align: left;
+        }
+
+        /* 非遗板块样式 */
+        .feiyi-section {
+            margin-top: 20px;
+            width: 100%;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .feiyi-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #f0c040;
+        }
+
+        .feiyi-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .feiyi-text {
+            flex: 2;
+            line-height: 1.8;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .feiyi-img {
+            flex: 1;
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .feiyi-list {
+            margin: 10px 0 0 20px;
+            line-height: 1.8;
+        }
+
+        .feiyi-process {
+            position: relative;
+            padding-left: 30px;
+            margin: 20px 0;
+        }
+
+        .feiyi-process::before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #f0c040;
+        }
+
+        .process-item {
+            position: relative;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .process-item::before {
+            content: "";
+            position: absolute;
+            left: -28px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #f0c040;
+            z-index: 1;
+        }
+
+        .process-text {
+            flex: 1;
+        }
+
+        /* 遨游神秘洋主题样式 */
+        .tibet-section {
+            margin-top: 20px;
+            width: 100%;
+            background-color: #f8f5f0;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .tibet-banner {
+            width: 100%;
+            height: 700px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .tibet-title {
+            font-size: 28px;
+            color: #8b4513;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .tibet-desc {
+            line-height: 1.8;
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .tibet-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .tibet-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .tibet-img:hover {
+            transform: scale(1.03);
+        }
+
+        .tibet-subtitle {
+            font-size: 22px;
+            color: #8b4513;
+            margin: 25px 0 15px;
+            /* border-left: 4px solid #cd853f; */
+            padding-left: 10px;
+        }
+
+        .tibet-list {
+            margin-left: 20px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        /* 导航 */
+        .nav-container {
+            position: fixed;
+            top: 20px;
+            right: 180px;
+            z-index: 998;
+        }
+        .nav-container ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            padding: 0;
+            margin: 0;
+        }
+        .nav-container a {
+            color: #000000;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+        .nav-container a.active,
+        .nav-container a:hover {
+            color: #f72b07;
+        }
+
+        /* 按钮 */
+        .home-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            background-color: #dbbd14;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: background-color 0.3s ease;
+        }
+        .home-btn:hover {
+            background-color: #bd9512;
+        }
+
+        .back-top-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: background-color 0.3s ease;
+        }
+        .back-top-btn:hover {
+            background-color: #0b7dda;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .feiyi-row {
+                flex-direction: column;
+            }
+            .feiyi-img {
+                height: 150px;
+            }
+            .tibet-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .tibet-banner {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="nav-container">
+            <ul>
+                 <li><a href="研学.html">研学</a></li>
+                <li><a href="故里.html">故里</a></li>
+                <li><a href="博物馆.html">博物馆</a></li>
+                <li><a href="革命.html">革命</a></li>
+                <li><a href="感悟.html">感悟</a></li>
+            </ul>
+            </ul>
+        </div>
+    </nav>
+
+    <button class="home-btn" onclick="window.location.href='研学.html'">🏠首页</button>
+    <button class="back-top-btn" onclick="scrollToTop()">返回顶部</button>
+
+    <div class="container">
+        <div class="recommend">邓小平故里</div><br>
+
+        <div class="city-section">
+            <div class="feiyi-section">
+                <div class="feiyi-title">故里</div>
+                <div class="feiyi-row">
+                    <div class="feiyi-text">
+                        广安市邓小平故里旅游区位于四川省广安市广安区协兴镇，面积3.19平方公里，是集缅怀纪念、爱国主义教育、古镇文化、社会主义新农村展示、休闲度假于一体的复合型旅游景区。<br>
+                        主要景点：
+                        <ul class="feiyi-list">
+                            <li>邓小平故居</li>  
+                            <li>洗砚池</li>
+                            <li>翰林院子</li>
+                            <li>蚕房院子</li>
+                            <li>北山小学堂</li>
+                        </ul>
+                    </div>
+                    <img src="./动漫/故里1.webp" alt="勇闯四季城" class="feiyi-img">
+                </div>
+
+                <div class="feiyi-title">广安市邓小平故里旅游区</div>
+                <div class="feiyi-text">
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;广安市邓小平故里旅游区先后被命名为国家AAAAA级旅游景区、国家一级园林、国家一级博物馆、全国红色旅游经典景区、革命传统教育基地、全国爱国主义教育示范基地先进单位、全国重点文物保护单位、全国青少年教育基地、全国廉政教育基地、省级文明单位、省级文明风景区；荣获四川省旅游金熊猫奖，被评选为最受老百姓喜爱的十大红色旅游景区、中国红色旅游十大影响力品牌、中国红色旅游市场游客满意十佳景区、四川省军警民共建安全文明旅游区等荣誉。</p>
+                </div>
+
+                <div class="feiyi-title">历史沿革</div>
+                <div class="feiyi-process">
+                    <div class="process-item">
+                        <div class="process-text">
+                            <h4>1951年</h4>
+                            <p>邓小平全家离开广安迁往重庆以后，邓小平旧居先后做过公共食堂、文化站、幼儿园、保管室。</p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-text">
+                            <h4>1989年12月</h4>
+                            <p>设立“广安县邓小平旧居管理所”，旧居正式向游人开放；</p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-text">
+                            <h4>2001年8月</h4>
+                            <p>经中共四川省委、四川省人民政府批准，设立面积为29.91平方公里的邓小平故居保护区。</p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-text">
+                            <h4>2004年8月</h4>
+                            <p>成立邓小平纪念馆；同年12月，更名为邓小平故里管理局，负责管理和保护邓小平纪念园和佛手山风景区。</p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-text">
+                            <h4>2004年8月13日</h4>
+                            <p>经中共中央批准，修建了邓小平铜像广场和邓小平故居陈列馆。 </p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-text">
+                            <h4>2013年2月27日</h4>
+                            <p>邓小平缅怀馆开工奠基仪式在邓小平故里举行。</p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-text">
+                            <h4>2014年2月20日</h4>
+                            <p>邓小平故居陈列馆闭馆改陈。改陈后的陈列馆建筑面积3800平方米，由序厅、三个陈列展厅、电影厅、珍藏厅等组成</p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-text">
+                            <h4>2014年07月</h4>
+                            <p>邓小平亲属向邓小平故居陈列馆和邓小平缅怀馆捐赠了一批文物和遗物，总计441件。</p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-text">
+                            <h4>2014年6月</h4>
+                            <p>邓小平故居陈列馆十一届三中全会会议实景复原等展示区进行升级，陈列馆内的投影、布局、灯光等进行改造。</p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-text">
+                            <h4>2014年8月18日</h4>
+                            <p>邓小平缅怀馆开馆</p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-text">
+                            <h4>2020年2月</h4>
+                            <p>为致敬奋斗在抗疫一线的医护工作者，邓小平故里旅游区将从恢复开放之日起至2020年12月31日，全国医务工作者凭有效证件免费入园。</p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-text">
+                            <h4>2024年2月28日</h4>
+                            <p>邓小平故里旅游区发布公告，根据革命博物馆、纪念馆改陈布展相关规定，经报请上级主管单位批准，邓小平故居陈列馆、邓小平缅怀馆基本陈列定于2024年2月29日起进行全面改陈提升。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feiyi-title">地理环境</div>
+                <div class="feiyi-process">
+                    <div class="process-item">
+                        <div class="process-text">
+                            <h4>气候特征</h4>
+                            <p>广安市邓小平故里旅游区地处中亚热带湿润季风气候区，气候温和，四季宜农。夏季受太平洋副热带高压、青藏高压、高原波动、西南暖湿气流交替影响，降雨丰沛，热量充足，形成光、热、水同季的气候，年平均气温为年平均气温为17.1℃。</p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-text">
+                            <h4>地理位置</h4>
+                            <p>广安市邓小平故里旅游区位于广安市区北郊，广安区协兴镇牌坊村，北纬30°01′-30°48’,东经105°56′-107°18′，距广安市区7公里。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="anime-series2" id="asd1">主要景点:邓小平故居陈列馆</div>
+
+        <div class="city-section">
+            <div class="tibet-section">
+                <img src="./动漫/故里5.webp" alt="邓小平故居陈列馆" class="tibet-banner">
+                <div class="tibet-title">邓小平故居陈列馆</div>
+                <div class="tibet-desc">
+                    邓小平故居陈列馆是国内唯一一家以纪念小平同志为专题的博物馆。陈列馆由序厅、三个陈列展厅、电影放映厅、珍藏陈列厅组成，共收集了有关小平同志的408幅图片、170件文物、200多件档案文献资料，通过声、光、电等高科技手段，生动形象地展现了小平同志为中国革命、建设和改革事业不懈奋斗的光辉一生。
+                </div>
+
+                <div class="tibet-subtitle">陈列馆</div>
+                <div class="tibet-grid">
+                    <img src="./动漫/故里6.jpg" alt="神秘洋" class="tibet-img">
+                    <img src="./动漫/故里7.jpg" alt="神秘洋" class="tibet-img">
+                    <img src="./动漫/故里8.jpg" alt="神秘洋" class="tibet-img">
+                    <img src="./动漫/故里9.jpg" alt="神秘洋" class="tibet-img">
+                </div>
+
+                <div class="tibet-subtitle">邓小平同志的经典语录</div>
+                <ul class="tibet-list">
+                    <li><strong>“不管黑猫白猫，捉住老鼠就是好猫。”</strong>这句话强调了实践是检验真理的唯一标准，鼓励人们不拘泥于传统观念和方法，勇于创新和实践。</li>
+                    <li><strong>“改革是中国的第二次革命。”</strong>邓小平认为，改革是一场深刻的社会变革，是推动中国现代化建设的必由之路。</li>
+                    <li><strong>“科学技术是第一生产力。”</strong>他强调了科学技术在现代社会发展中的重要作用，推动了中国的科技事业蓬勃发展。</li>
+                    <li><strong>“发展才是硬道理。”</strong>邓小平认为，只有不断发展才能解决中国面临的各种问题，推动国家繁荣富强和人民幸福安康。</li>
+                    <li><strong>“解放思想，开动脑筋，实事求是。”</strong>这是邓小平提出的思想路线，旨在打破旧的思想束缚，推动人们勇于探索和创新。</li>
+                </ul>
+                <div class="tibet-subtitle">道理与结论</div>
+                <ul class="tibet-list">
+                    <li><strong>谈革命信念</strong>“更坚决的把我的身子交给我们的党，交给本阶级。”</li>
+                    <li><strong>谈爱国爱民</strong>“我的生命是属于党、属于国家的。”</li>
+                    <li><strong>谈工作态度</strong>“我自从十八岁加入革命队伍，就是想把革命干成功，没有任何别的考虑”。</li>
+                    <li><strong>谈改革创新</strong>“一个党，一个国家，一个民族，如果一切从本本出发，思想僵化，迷信盛行，那它就不能前进，它的生机就停止了，就要亡党亡国。”</li>
+                    <li><strong>谈对外开放</strong>“现在的世界是开放的世界。”</li>
+                </ul>
+            </div>
+        </div>
+
+        <div>
+            <div style="text-align:center; margin:15px 0;">
+                <img src="./动漫/故里10.webp" alt="邓小平铜像广场"
+                    style="width:350px; height:350px; border-radius:8px; object-fit:cover;">
+                <div class="tibet-subtitle" style="text-align:center; padding-left:0;">邓小平铜像广场</div>
+            </div>
+
+            <div class="tibet-desc">
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;邓小平铜像广场由三面山脊环绕，形似一把天然的大座椅，邓小平铜像就端坐于这片绿草茵茵、古树参天的自然环境之中。邓小平铜像高2.5米，重1.2吨，铜像坐北朝南，基座是由黑金沙花岗石做成，正前方镌刻着江泽民同志题写的“邓小平铜像”五个大字。这尊铸铜座像面容温和，两颊瘦削，目光敏锐深邃。小平身穿短袖衬衫、军便裤、沿口布鞋，面带微笑地坐在椅子上，亲切地注视着家乡的山山水水，似乎抖落一身风尘，回归故里，注视着家乡的发展变化。
+            </div>
+
+            <div style="text-align:center; margin:15px 0;">
+                <img src="./动漫/故里11.webp" alt="神道碑"
+                    style="width:350px; height:350px; border-radius:8px; object-fit:cover;">
+                <div class="tibet-subtitle" style="text-align:center; padding-left:0;">神道碑</div>
+            </div>
+
+            <div class="tibet-desc">
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;神道碑是清朝嘉庆年间朝廷为表彰邓小平先祖邓时敏的功德而赐造。邓小平先祖邓时敏，字逊斋，号梦岩，雍正十年（1732年）中举，乾隆元年（公元1736年）进士及弟，入翰林院授以编修，后升为侍讲学士，于乾隆十年（公元1745年）升任大理寺正卿。邓时敏为官忠耿，刚果持正，政绩斐然，声然远播。年老后乞休，返乡卒于家，诰授通奉大夫。神道碑距邓小平故居约500米，碑高约5米，碑石上竖正书“诰授通奉大夫大理寺正卿邓公神道”。额上雕龙极富动感，龙头戏珠，珠中阳刻一“圣”字，碑立在贔屃上，碑两侧分别立一望柱，云龙雕刻造型甚美。此碑在《广安州新志·金石志》上有载。原碑在“文革”中被毁，2000年重建，2003年3月修复完善。
+            </div>
+
+            <div style="text-align:center; margin:15px 0;">
+                <img src="./动漫/故里12.webp" alt="翰林院子"
+                    style="width:350px; height:350px; border-radius:8px; object-fit:cover;">
+                <div class="tibet-subtitle" style="text-align:center; padding-left:0;">翰林院子</div>
+            </div>
+
+            <div class="tibet-desc">
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;翰林院子建于清乾隆年间，距今已有200多年的历史，系邓小平先祖清代翰林邓时敏居住的旧宅。邓时敏仙逝后，邓氏族人公议把翰林院子辟为学馆，办起了牌坊村第一所私塾学校。邓小平5岁入翰林院子发蒙读书，学名邓先圣。<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;翰林院子坐西向东，穿斗式木结构建筑，悬山式屋顶，小青瓦屋面，是两个四合院相套的大院落。整个院子共有大小房屋36间，由朝门、戏楼、厅堂和厢房等组成，占地2219平方米，建筑面积1671平方米。<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2002年12月，翰林院子被四川省政府公布为省级文物保护单位。
+            </div>
+
+            <div style="text-align:center; margin:15px 0;">
+                <img src="./动漫/故里13.webp" alt="蚕房院子"
+                    style="width:350px; height:350px; border-radius:8px; object-fit:cover;">
+                <div class="tibet-subtitle" style="text-align:center; padding-left:0;">蚕房院子</div>
+            </div>
+
+            <div class="tibet-desc">
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;蚕房院子是邓氏家族养蚕、缫丝的作坊，建于清朝末年，建筑面积800平方米。现设有序厅、展厅、蚕房、蔟室、缫丝、织绸、蚕丝历史文化、蚕丝科普、丝绸旅游商品等展室。<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2002年12月，被四川省人民政府公布为省级文物保护单位。
+            </div>
+
+            <div style="text-align:center; margin:15px 0;">
+                <img src="./动漫/故里14.webp" alt="放牛坪"
+                    style="width:350px; height:350px; border-radius:8px; object-fit:cover;">
+                <div class="tibet-subtitle" style="text-align:center; padding-left:0;">放牛坪</div>
+            </div>
+
+            <div class="tibet-desc">
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;放牛坪是邓小平同志少年时期主要活动的场所之一，右边的建筑是“老井茶馆”，主要是取用邓家老井的井水来沏茶，让人们在这里饮水思源。放牛坪是牌坊村孩子们放牛的地方，也是童年小平经常玩耍的地方。放牛坪上，曾经留下小平矫健的身影和琅琅书声。
+            </div>
+
+            <div style="text-align:center; margin:15px 0;">
+                <img src="./动漫/故里15.webp" alt="古树坪"
+                    style="width:350px; height:350px; border-radius:8px; object-fit:cover;">
+                <div class="tibet-subtitle" style="text-align:center; padding-left:0;">古树坪</div>
+            </div>
+
+            <div class="tibet-desc">
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;古树坪位于在邓小平故里北大门，坪上有棵黄桷树，树龄已有170多年，小平儿时经常爬到上面去玩耍。故里情深，每当小平回忆起故乡时，经常提到这棵树。以前树下有一条路是小平童年上学的必经之路，它见证了小平儿时求学路上的艰辛。百年沧桑，这株古榕也见证了牌坊村翻天覆地的变化。同时这株树被朴实、善良的牌坊村人称为“吉祥树”。
+            </div>
+
+            <div style="text-align:center; margin:15px 0;">
+                <img src="./动漫/故里16.webp" alt="德政坊"
+                    style="width:350px; height:350px; border-radius:8px; object-fit:cover;">
+                <div class="tibet-subtitle" style="text-align:center; padding-left:0;">德政坊</div>
+            </div>
+
+            <div class="tibet-desc">
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;离神道碑约100米处的牌坊叫德政坊，它与神道碑一样，是当时朝廷为表彰邓小平先祖邓时敏的功德赐造的。牌坊村正是由于有了这座牌坊而得名。原牌坊在文革期间被毁，此牌坊于2002年8月在原址按原牌坊形质复建。牌坊高12米，宽10米，四柱三间，三重檐，中脊有镂空雕饰，两端有鸱吻与坊盖之翘首对应。中门横跨宽4米，两对抱鼓石上分别刻有“双狮滚带”等多种浅浮雕图案。中门上方横额上正书“德政坊”、“功勒金石”。两侧门较之中门略低、略窄，门上镶嵌石板，石板上透雕各种花卉图案；并书有“恭谦”、“正直”、“咏仁”、“讼理”。四根方形枋柱竖立于地面四块长方形整石之上，枋柱上分别镂刻楹联：“宏扬法典千秋伟业，造福黎民一代名臣”；“敏思勤行盛德若愚，为善最乐诗书传家”。楹联和横批都是邓时敏一生功绩与德行的写照。
+            </div>
+
+            <div style="text-align:center; margin:15px 0;">
+                <img src="./动漫/故里17.webp" alt="洗砚池"
+                    style="width:350px; height:350px; border-radius:8px; object-fit:cover;">
+                <div class="tibet-subtitle" style="text-align:center; padding-left:0;">洗砚池</div>
+            </div>
+
+            <div class="tibet-desc">
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;因其形状似砚台而得名，面积约8亩，邓小平同志儿时常在这里取水研墨习字，并在池中洗笔。由四川省工商行政管理局捐资60万元按照原貌修复。池中种植了近千株观赏藕，并放养了一批观赏鱼。
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

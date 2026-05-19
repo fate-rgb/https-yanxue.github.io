@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>红岩铸魂·研学广安</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", "宋体", sans-serif;
+        }
+
+        body {
+            background-color: #f0f0f0;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 25px;
+            right: 40px;
+            z-index: 100;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            margin: 0 18px;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #c8102e;
+        }
+
+   
+        .homepage {
+            width: 100%;
+            height: 100vh;
+            background: url("./首页图片素材/图片2.jpg") no-repeat center;
+            background-size: cover;
+            text-align: center;
+            position: relative;
+        }
+
+
+        .homepage .title-wrap {
+            position: absolute;
+            left: 50%;
+            top: 85%;
+            transform: translateX(-50%);
+            width: 100%;
+        }
+
+        .homepage h1 {
+            font-size: 6rem;
+            color: rgba(44, 44, 44, 0.9);
+            font-weight: bold;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .homepage h1::after {
+            content: "";
+            position: absolute;
+            right: -20px;
+            top: 20px;
+            width: 15px;
+            height: 30px;
+            background-color: #c8102e;
+        }
+
+        .homepage .subtitle {
+            font-size: 1.2rem;
+            color: #555;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 8px 25px;
+            border-radius: 20px;
+            margin-top: 10px;
+            border: 1px solid #d4af37;
+        }
+
+        .homepage .footer-text {
+            position: absolute;
+            bottom: 40px;
+            color: #666;
+            font-size: 0.9rem;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .core-reading {
+            width: 100%;
+            padding: 80px 20px;
+            background-color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .core-reading::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("") no-repeat center;
+            background-size: cover;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .core-reading .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            color: #333;
+            position: relative;
+            z-index: 1;
+        }
+
+        .core-content {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .core-content .video-card {
+            width: 500px;
+            height: 330px;
+            background-color: #000;
+            border: 3px solid #d4af37;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .core-content .video-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .core-content .video-card .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .core-content .text-card {
+            width: 500px;
+            background-color: #fff;
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .core-content .text-card h3 {
+            font-size: 1.5rem;
+            color: #c8102e;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #d4af37;
+            padding-bottom: 10px;
+        }
+
+        .core-content .text-card p {
+            line-height: 1.8;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .civilization {
+            width: 100%;
+            padding: 80px 20px;
+            background-color: #f9f9f9;
+            position: relative;
+        }
+
+        .civilization .main-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 60px;
+            color: #333;
+            position: relative;
+        }
+
+        .series-subtitle {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #c8102e;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .card-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+
+        .card-item {
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #fff;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .card-item:hover {
+            transform: translateY(-8px);
+        }
+
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+
+        }
+
+        .card-item:hover .card-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .card-text-wrapper {
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        .card-text-wrapper h3 {
+            font-size: 1.2rem;
+            color: #2c2c2c;
+            margin-bottom: 8px;
+        }
+
+        .card-text-wrapper p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .card-overlay,
+        .play-icon {
+            display: none;
+        }
+
+        .detail-section {
+            width: 100%;
+            padding: 80px 20px;
+            background-color: #fff;
+            display: none;
+        }
+
+        .detail-section.active {
+            display: block;
+        }
+
+        .detail-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .detail-content .text-part {
+            width: 500px;
+        }
+
+        .detail-content .text-part h3 {
+            font-size: 1.8rem;
+            color: #2c2c2c;
+            margin-bottom: 20px;
+            border-left: 4px solid #c8102e;
+            padding-left: 15px;
+        }
+
+        .detail-content .text-part p {
+            line-height: 1.8;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .detail-content .img-part {
+            width: 500px;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #d4af37;
+        }
+
+        .detail-content .img-part img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .nav-container ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 15px 0;
+        }
+
+        .nav-container a {
+            color: #000000;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: color 0.3s;
+        }
+
+        .nav-container a.active,
+        .nav-container a:hover {
+            color: #f72b07;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="aaa1"></div>
+    <nav>
+        <div class="nav-container">
+            <ul>
+                <li><a href="研学.html">研学</a></li>
+                <li><a href="故里.html">故里</a></li>
+                <li><a href="博物馆.html">博物馆</a></li>
+                <li><a href="革命.html">革命</a></li>
+                <li><a href="感悟.html">感悟</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="homepage" id="home">
+        <div class="title-wrap">
+            <h1>红岩铸魂·研学广安</h1>
+        </div>
+    </section>
+
+    <section class="core-reading">
+        <h2 class="section-title">地点介绍</h2>
+        <div class="core-content">
+            <div class="video-card">
+                <img src="./首页图片素材/图片3.jpg" alt="">
+            </div>
+            <div class="text-card">
+                <h3>邓小平故里</h3>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;邓小平故居建于清同治年间，是邓小平同志的出生地。 这是一座具有浓郁川东风情的农家三合院。
+                <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;邓小平故里为国家AAAAA级旅游景区、国家一级园林、国家一级博物馆、全国红色旅游经典景区、革命传统教育基地、全国爱国主义教育示范基地先进单位、全国重点文物保护单位、全国青少年教育基地、全国廉政教育基地、省级文明单位、省级文明风景区；荣获四川省旅游金熊猫奖，被评选为最受老百姓喜爱的十大红色旅游景区、中国红色旅游十大影响力品牌。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="core-reading">
+        <div class="core-content">
+            <div class="video-card">
+                <img src="./首页图片素材/图片4.jpg" alt="">
+            </div>
+            <div class="text-card">
+                <h3>建川博物馆</h3>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;广安建川博物馆聚落位于四川省广安市广安区协兴镇协兴老街，总建筑面积约3.3万平方米，2025年4月29日正式开放。该馆设有川剧博物馆、老课本博物馆、票证故事展等10个主题展馆，藏品12万余件，涵盖搪瓷制品、历史票证、近现代教材等类别，配套AI生成连环画、飞跃巴蜀9D体验等交互项目，同步开发夜游聚落和文博新街业态。
+                <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;“为了和平，收藏战争；为了未来，收藏教训；为了安宁，收藏灾难；为了传承，收藏民俗”，这是坐落在成都市大邑县安仁镇的建川博物馆的主题，也是该馆馆长樊建川建馆的初衷。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="civilization">
+        
+        <h2 class="main-title">文脉广安·研学筑梦</h2>
+
+        
+        <h3 class="series-subtitle">故里</h3>
+        <div class="card-group">
+           
+            <div class="card-item">
+                <div class="card-img-wrapper">
+                    <a href="./动漫介绍.html#asd"><img src="./首页图片素材/图片5.jpg" alt="喜羊羊与灰太狼之守护系列"></a>
+                </div>
+                <div class="card-text-wrapper">
+                    <h3>纪念</h3>
+                    <p>国内唯一纪念邓小平的专题博物馆。建筑融合川东民居与现代风格，三重斜坡屋顶隐喻“三落三起”人生。馆内以文物、图片、场景复原，系统展现邓小平波澜壮阔的一生 。</p>
+                </div>
+            </div>
+           
+            <div class="card-item">
+                <div class="card-img-wrapper">
+                    <a href="./动漫介绍.html#asd1"><img src="./首页图片素材/图片6.jpg" alt="喜羊羊与灰太狼之勇闯四季城"></a>
+                </div>
+                <div class="card-text-wrapper">
+                    <h3>青铜坐像</h3>
+                    <p>广场中央矗立2.5米高青铜坐像，邓小平身着短袖、军便裤、圆口布鞋，面带微笑端坐藤椅，神态亲切从容。广场常年鲜花环绕，是缅怀伟人的核心场所 。</p>
+                </div>
+            </div>
+           
+            <div class="card-item">
+                <div class="card-img-wrapper">
+                    <a href="./动漫介绍.html#asd2"><img src="./首页图片素材/图片7.jpg" alt="喜羊羊与灰太狼之心世界奇遇"></a>
+                </div>
+                <div class="card-text-wrapper">
+                    <h3>邓家老院子</h3>
+                    <p>位于四川广安协兴镇牌坊村，又称“邓家老院子”。典型川东三合院，青瓦粉壁，17间房。1904年8月22日邓小平诞生于此，在此生活15年，全国重点文物保护单位 。</p>
+                </div>
+            </div>
+           
+            <div class="card-item">
+                <div class="card-img-wrapper">
+                    <a href="./动漫介绍.html#asd3"><img src="./首页图片素材/图片8.jpg" alt="喜羊羊与灰太狼之奇侠大营救"></a>
+                </div>
+                <div class="card-text-wrapper">
+                    <h3>伟人思想</h3>
+                    <p>馆内以大量文物、图片、场景复原和多媒体技术，全面展现了邓小平同志波澜壮阔的一生，是了解伟人思想与贡献的重要窗口。</p>
+                </div>
+            </div>
+        </div>
+
+       
+        <h3 class="series-subtitle">博物馆</h3>
+        <div class="card-group">
+           
+            <div class="card-item">
+                <div class="card-img-wrapper">
+                    <a href="./电影剧情.html#asd4"><img src="./首页图片素材/图片10.jpg" alt="喜羊羊与灰太狼之虎虎生威"></a>
+                </div>
+                <div class="card-text-wrapper">
+                    <h3>背景说明</h3>
+                    <p>多张黑白照片记录了红卫兵徒步串联、到天安门广场集会、解放军支援春耕生产等场景，还原了当时的社会风貌。</p>
+                </div>
+            </div>
+          
+            <div class="card-item">
+                <div class="card-img-wrapper">
+                    <a href="./电影剧情.html#asd5"><img src="./首页图片素材/图片9.jpg" alt="喜羊羊与灰太狼之筐出未来"></a>
+                </div>
+                <div class="card-text-wrapper">
+                    <h3>鲁迅论连环画</h3>
+                    <p>展柜《南海战歌》《雪山枪声》《狼牙山五壮士》《英雄树》《鲁迅论连环画》等经典革命题材连环画，它们在当年是传播红色故事、进行爱国主义教育的重要载体。</p>
+                </div>
+            </div>
+            
+            <div class="card-item">
+                <div class="card-img-wrapper">
+                    <a href="./电影剧情.html#asd6"><img src="./首页图片素材/图片11.jpg" alt="喜羊羊与灰太狼之守护者"></a>
+                </div>
+                <div class="card-text-wrapper">
+                    <h3>教科书</h3>
+                    <p>展柜中陈列的是不同时期的教科书，包括民国时期的修身课本、自然教科书，以及抗战时期的日语读本。</p>
+                </div>
+            </div>
+         
+            <div class="card-item">
+                <div class="card-img-wrapper">
+                    <a href="./电影剧情.html#asd7"><img src="./首页图片素材/图片12.jpg" alt="喜羊羊与灰太狼之异国破晓"></a>
+                </div>
+                <div class="card-text-wrapper">
+                    <h3>戏曲</h3>
+                    <p>蜡像群涵盖了川剧不同行当、流派的经典角色，服饰、脸谱都高度还原，展现了川剧“唱念做打”的艺术魅力。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</html>

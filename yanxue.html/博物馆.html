@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电影剧情</title>
+    <style>
+        body {
+            font-family: "微软雅黑", sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        /* 关键修改：让顶部大图铺满页面 */
+        .img-container {
+            width: 100%;
+            max-width: 1200px; /* 与页面同宽 */
+            margin: 0 auto 40px;
+            text-align: center;
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .img-container img {
+            width: 100%;     /* 铺满宽度 */
+            height: 460px;   /* 高度大幅放大 */
+            object-fit: cover; /* 保持比例不变形 */
+            display: block;
+        }
+
+        .img-hover-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 1.2em;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px 30px;
+            border-radius: 8px;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            pointer-events: none;
+        }
+
+        .img-container:hover .img-hover-text {
+            opacity: 1;
+        }
+
+        .onepiece-section {
+            margin-top: 20px;
+            color: #444;
+        }
+
+        .onepiece-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr 2fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            align-items: start;
+        }
+
+        .onepiece-col {
+            padding: 0 10px;
+        }
+
+        .onepiece-col h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .img-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .img-grid img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        .tibet-subtitle1 {
+            font-size: 22px;
+            color: #1f73b7;
+            margin: 30px 0 20px;
+            border-left: 4px solid #1f73b7;
+            padding-left: 15px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .tibet-list1 {
+            margin-left: 25px;
+            line-height: 2;
+            color: #000000;
+            font-size: 18px;
+            text-align: left;
+        }
+
+        .anime-series2 {
+            color: #000000;
+            padding: 8px 20px;
+            border-radius: 4px;
+            margin: 15px auto 0;
+            font-size: 30px;
+            scroll-margin-top: 80px;
+            text-align: center;
+            display: block;
+        }
+
+        .home-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            background-color: #dbbd14;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: background-color 0.3s ease;
+        }
+
+        .home-btn:hover {
+            background-color: #bd9512;
+        }
+
+        .back-top-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-top-btn:hover {
+            background-color: #0b7dda;
+        }
+
+        .nav-container {
+            position: fixed;
+            top: 20px;
+            right: 180px;
+            z-index: 998;
+        }
+
+        .nav-container ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-container a {
+            color: #000000;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-container a.active,
+        .nav-container a:hover {
+            color: #f72b07;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="nav-container">
+            <ul>
+                <li><a href="研学.html">研学</a></li>
+                <li><a href="故里.html">故里</a></li>
+                <li><a href="博物馆.html">博物馆</a></li>
+                <li><a href="革命.html">革命</a></li>
+                <li><a href="感悟.html">感悟</a></li>
+            </ul>
+            </ul>
+        </div>
+    </nav>
+
+    <button class="home-btn" onclick="window.location.href='研学.html'">🏠首页</button>
+    <button class="back-top-btn" onclick="scrollToTop()">返回顶部</button>
+
+    <h1 style="text-align: center;">川省博物馆</h1>
+    
+    <div class="onepiece-section">
+        <div class="img-container">
+            <img src="./电影/博物1.jpg" alt="">
+        </div>
+
+        <div class="onepiece-grid">
+            <div class="onepiece-col">
+                <h3>博物馆简介</h3>
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <img src="./电影/博物2.jpg" style="flex:1; max-width:50%; border-radius:4px;">
+                    <img src="./电影/博物3.jpg" style="flex:1; max-width:50%; border-radius:4px;">
+                </div>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;广安建川博物馆聚落位于四川省广安市广安区协兴镇协兴老街，总建筑面积约3.3万平方米，由四川华泰众城工程设计有限公司设计，2025年4月29日正式开放。</p>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;该馆设有川剧博物馆、老课本博物馆、票证故事展等10个主题展馆，藏品12万余件，涵盖搪瓷制品、历史票证、近现代教材等类别，配套AI生成连环画、飞跃巴蜀9D体验等交互项目，同步开发夜游聚落和文博新街业态。</p>
+
+                <h3>精选照片</h3>
+                <div class="img-grid" style="gap:10px; margin-top:15px;">
+                    <div><img src="./电影/博物4.jpg" style="width:100px; height:100px; object-fit:cover;"><p style="text-align:center; font-size:0.9em; margin-top:5px;"></p></div>
+                    <div><img src="./电影/博物5.jpg" style="width:100px; height:100px; object-fit:cover;"><p style="text-align:center; font-size:0.9em; margin-top:5px;"></p></div>
+                    <div><img src="./电影/博物7.jpg" style="width:100px; height:100px; object-fit:cover;"><p style="text-align:center; font-size:0.9em; margin-top:5px;"></p></div>
+                    <div><img src="./电影/博物16.jpg" style="width:100px; height:100px; object-fit:cover;"><p style="text-align:center; font-size:0.9em; margin-top:5px;"></p></div>
+                    <div><img src="./电影/博物17.jpg" style="width:100px; height:100px; object-fit:cover;"><p style="text-align:center; font-size:0.9em; margin-top:5px;"></p></div>
+                    <div><img src="./电影/博物18.jpg" style="width:100px; height:100px; object-fit:cover;"><p style="text-align:center; font-size:0.9em; margin-top:5px;"></p></div>
+                    <div><img src="./电影/博物13.jpg" style="width:100px; height:100px; object-fit:cover;"><p style="text-align:center; font-size:0.9em; margin-top:5px;"></p></div>
+                    <div><img src="./电影/博物14.jpg" style="width:100px; height:100px; object-fit:cover;"><p style="text-align:center; font-size:0.9em; margin-top:5px;"></p></div>
+                    <div><img src="./电影/博物15.jpg" style="width:100px; height:100px; object-fit:cover;"><p style="text-align:center; font-size:0.9em; margin-top:5px;"></p></div>
+                    <div><img src="./电影/博物19.jpg" style="width:100px; height:100px; object-fit:cover;"><p style="text-align:center; font-size:0.9em; margin-top:5px;"></p></div>
+                    <div><img src="./电影/博物20.jpg" style="width:100px; height:100px; object-fit:cover;"><p style="text-align:center; font-size:0.9em; margin-top:5px;"></p></div>
+                    <div><img src="./电影/博物21.jpg" style="width:100px; height:100px; object-fit:cover;"><p style="text-align:center; font-size:0.9em; margin-top:5px;"></p></div>
+                    <div><img src="./电影/博物22.jpg" style="width:100px; height:100px; object-fit:cover;"><p style="text-align:center; font-size:0.9em; margin-top:5px;"></p></div>
+                    <div><img src="./电影/博物23.jpg" style="width:100px; height:100px; object-fit:cover;"><p style="text-align:center; font-size:0.9em; margin-top:5px;"></p></div>
+                    <div><img src="./电影/博物24.jpg" style="width:100px; height:100px; object-fit:cover;"><p style="text-align:center; font-size:0.9em; margin-top:5px;"></p></div>
+                </div>
+            </div>
+
+            <div class="onepiece-col">
+                <h3>图片</h3>
+                <div style="display:grid; gap:10px;">
+                    <img src="./电影/博物6.jpg" style="width:80%;">
+                    <img src="./电影/博物9.jpg" style="width:80%;">
+                    <img src="./电影/博物10.jpg" style="width:80%;">
+                    <img src="./电影/博物11.jpg" style="width:80%;">
+                    <img src="./电影/博物12.jpg" style="width:80%;">
+                </div>
+            </div>
+
+            <div class="onepiece-col">
+                <h3>建立背景</h3>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;就在4月29日，四川广安迎来了一件大事——广安建川博物馆聚落正式开门迎客了。这不仅仅是一个简单的开幕仪式，它标志着“非国有博物馆先行者”建川博物馆又一重大项目的落地，也是成渝文化走廊上的一颗璀璨明珠。</p>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;樊建川，这位被朋友们戏称为“大馆奴”的人物，不仅是四川省收藏家协会副主席、建川实业集团董事长，更是这座文化宝库的灵魂人物。他将自己对乡土文化的热爱倾注于这个项目之中，用实际行动为家乡的文化建设添砖加瓦。樊建川先生说：“我是摆了一桌菜。”这句话形象地描述了他的初衷——通过精心策划与布局，让每一位来到这里的游客都能够享受到两天的文化之旅，就像是品尝一顿丰盛的大餐一样。</p>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;走进广安建川博物馆聚落，你会发现自己置身于一个充满奇思妙想的世界。这里不仅有对视——镜界体验馆让你感受时空交错的奇妙；还有飞跃巴蜀9D体验馆带你领略巴山蜀水的独特风光。此外，协兴史迹陈列馆则静静地讲述着这片土地的历史变迁。每一个主题展馆背后都藏着一段故事，等待着好奇的你去发掘。</p>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;特别值得一提的是老课本博物馆和川剧博物馆等特色展区，它们以独特的方式向人们展示了传统文化的魅力。在这里，你可以看到那些曾经陪伴无数人成长的老课本，也可以近距离接触川剧这一非物质文化遗产。这些展品不仅仅是历史的见证者，更是连接过去与未来的桥梁。</p>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;不仅如此，樊建川还希望通过这样一个平台让更多人了解并爱上自己的家乡。对于他而言，这份工作不仅仅是一项事业，更是一份责任。正如他自己所说：“我愿意做一名‘馆奴’，用心守护好每一件文物，讲好每一个故事。”......一切与“美”有关的，她都非常精通。在羊村里最受小羊们欢迎，是大家跟风学习模仿的对象</p>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;随着广安建川博物馆聚落的正式开放，我们相信这里将成为更多人心目中的文化圣地。如果你也对这段旅程感兴趣的话，不妨趁着周末或是假期来一次说走就走的旅行吧！在这里，不仅能收获满满的知识与乐趣，更重要的是能够深刻体会到那份来自心底深处对于美好生活的向往与追求。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="tibet-subtitle1">一段历史与一种传承</div>
+    <ul class="tibet-list1">
+        <li>“九秩风云激，万里红旗扬。”开展仪式上，广安市文广旅局副局长杨建明如是说。</li>
+        <li>2026年是红军长征胜利90周年。四川是红军长征的关键承载地——四渡赤水、巧渡金沙江、强渡大渡河、飞夺泸定桥、翻越雪山、穿越草地，红军在这里转战20个月，以“革命理想高于天”的坚定信念，铸就了伟大长征精神。</li>
+        <li>本次临展以珍贵史料、鲜活故事和沉浸式展陈，全景再现红军长征在四川的光辉历程，让历史说话、让文物发声，让长征精神可感可触、直抵人心。</li>
+        <li>在建川博物馆，历史从不被冰冷的玻璃展柜封存。从“死字旗”到“抗战老兵手印”，从红军翻越夹金山的破烂草鞋，到隔壁“生活改变”展厅里的崭新运动鞋——无需任何解说，便诠释了“为何出发”与“走到哪里”。
+
+</li>
+    </ul>
+
+    <script>
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
